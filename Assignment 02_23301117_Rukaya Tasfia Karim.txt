@@ -1,0 +1,497 @@
+// Task 1
+
+// a)
+public class assignment2{
+  public static void main (String [] args){
+    int num= 2;
+    while (num<51) {
+      if (num== 50){
+        System.out.print(num);}
+      else {
+        System.out.print(num + ", ");
+      }
+      
+      num+= 4;
+    
+    }
+  
+  }
+
+}
+
+// b)
+public class assignment2{
+  public static void main (String [] args){
+    int num= 1;
+    int initial = 1;
+    while (num<121) {
+      if (num== 120){
+        System.out.print(num);}
+      else {
+        System.out.print(num + ", ");
+      }
+      
+      num+= initial + 1;
+      initial+=1;
+    
+    }
+  
+  }
+
+}
+
+// Task 2
+
+public class assignment2{
+  public static void main (String [] args){
+    for (int i= 2; i<21; i+=2){
+      System.out.print(i + ", ");
+    }
+    for (int j= 18; j>1; j-=2){
+      if (j!= 2){
+        System.out.print(j + ", ");
+      }
+      else{
+        System.out.print(j);
+      }
+    }
+  }
+
+}
+
+
+// Task 3
+import java.util.Scanner;
+
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc = new Scanner (System.in);
+    System.out.println("Enter a number");
+    int max = sc.nextInt();
+    int min = max;
+    int sum = max;
+    int count = 1;
+    for (int i= 0; i<9; i++){
+      System.out.println("Enter a number");
+      int newNum = sc.nextInt();
+      sum+= newNum;
+      if (newNum>max){
+        max= newNum;
+      }
+      if (newNum<min){
+        min= newNum;
+      }
+      count+= 1;   
+    }
+    System.out.println("Sum = " + sum);
+    System.out.println("Minimum = " + min);
+    System.out.println("Maximum = " + max);
+    System.out.println("Average = " + (Double.valueOf(sum)/Double.valueOf(count)));
+
+  }
+
+}
+
+
+
+// Task 4
+import java.util.Scanner;
+
+public class assignment2{
+  public static void main (String [] args){ 
+    int sum= 0;
+    int count =0;
+    int min= 0;
+    int max = 0;
+    Scanner sc = new Scanner (System.in);
+    for (int i= 0; i<10; i++){  
+      System.out.println("Enter a number");
+      int num = sc.nextInt();
+      if (count==0 && num>0 && num%2!=0 ){
+        sum = num;
+        max= num;
+        min= num;
+        count = 1;
+      }
+      else if (count!=0 && num>0 && num%2!=0){
+        sum+= num;
+        count+= 1;      
+        if (num>max){
+          max= num;
+         }
+        if (num<min){
+          min= num;
+         }
+        
+        } 
+    }
+     
+    if (sum== 0){
+       System.out.println("No odd positive numbers found");
+      
+    }
+    else{
+    
+    System.out.println("Sum = "+sum);
+    System.out.println("Minimum ="+ min);
+    System.out.println("Maximum = " + max);
+    System.out.println("Average = "+(Double.valueOf(sum)/Double.valueOf(count)));
+
+  }
+
+}
+}
+
+// Task 5
+import java.util.Scanner;
+
+public class assignment2{
+  public static void main (String [] args){
+
+    int min= 0;
+    int max= 0;
+    int count= 0;
+    int numCount= 0;  
+    int sum= 0;  
+    Scanner sc = new Scanner (System.in);  
+    while (count<=3){
+      if (count>=3){
+        break;
+      }
+      else{
+        System.out.println("Enter a number");
+        int num = sc.nextInt();
+        if (num==0){
+          count+=1;
+        	
+        }
+        else{
+			count= 0;
+			if (numCount==0){
+				min= num;
+				max= num;
+				sum+= num;
+				numCount+= 1;
+			}
+        	else{
+	            if (num>max){
+	              max= num;
+	              sum+= num;
+	              numCount+= 1;
+	             
+	            }
+	            else if (num<min){
+	              min= num;
+	              sum+= num;
+	              numCount+= 1;
+	            	
+	            }
+	            else{
+	              sum+= num;
+	              numCount+= 1;
+	            }
+         
+        	}
+        }
+     
+       
+       
+       
+      }
+       
+      }
+   
+     
+     
+   
+      if (numCount==0){
+        System.out.println("No numbers found");
+      }
+      else{
+        System.out.println("Sum = " + sum );
+        System.out.println("Minimum = " + min);
+        System.out.println("Maximum = "+ max);
+        System.out.println("Average = " +(Double.valueOf(sum)/Double.valueOf(numCount)));
+      }
+     
+   
+    }
+ 
+ 
+}
+
+
+
+
+
+
+
+
+
+
+
+// Task 6
+import java.util.Scanner;
+
+public class assignment2{
+  public static void main (String [] args){
+   
+    
+    double total = 0.0d;
+    double weightsum= 0.0d;
+    Scanner sc= new Scanner(System.in);
+    
+    for (int i=0; i<5; i++){
+        System.out.println("Enter a number");
+        double num= sc.nextDouble();
+        System.out.println("Enter a weight");
+        int weight = sc.nextInt();
+        total+= weight*num;
+        weightsum+= weight;
+      
+      }
+        
+    
+    System.out.println("Weighted Average = " + (total/weightsum));
+    
+
+    }}
+
+
+
+
+// Task 7
+import java.util.Scanner;
+// a)
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner(System.in);
+    System.out.println("Enter a number");
+    int num= sc.nextInt();
+    int a= 1;
+    int b= 1;
+    System.out.print(a + " ");
+    int sum= 0;
+      for (int i=0; i<num; i++){
+      if (b>=num){
+        break;}
+      else{
+        System.out.print(b + " ");
+        sum = a+b;
+        a= b;
+        b= sum;
+        
+        }
+      
+      }
+  }
+   
+    
+
+    }
+
+// b)
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner(System.in);
+    System.out.println("Enter a number");
+    int num= sc.nextInt();
+    int a= 1;
+    int b= 1;
+    int total= 1;
+    System.out.print(a + " ");
+    int sum= 0;
+      for (int i=0; i<num; i++){
+      if (b>=num){
+        break;}
+      else{
+        System.out.print(b + " ");
+        total+= b;
+        sum = a+b;
+        a= b;
+        b= sum;
+        
+        }
+      
+      }
+System.out.println(" ");
+System.out.print("Sum = "+total);
+     
+  }
+   
+    }
+
+
+
+
+
+// Task 8
+import java.util.Scanner;
+public class assignment2{
+ public static void main (String [] args){
+  Scanner sc= new Scanner (System.in);
+  int count= 0;
+  int num1= sc.nextInt();
+  int num2= sc.nextInt();
+  int high,low;
+  if (num1>num2){
+    high= num1;
+    low= num2;
+  }
+  else{
+    low= num1;
+    high= num2;
+  }
+  boolean f;
+  for (int i= low; i<high; i++){
+    f=true;
+    for (int j=2; j<i; j++){
+      if (i%j==0){
+        f=false;
+        break;
+      }
+    }
+    if(f){
+      count+=1;  
+    }
+  }
+  
+  System.out.println("There are "+count+" prime numbers between "+low+" and "+high+"."); 
+ }
+}
+
+
+
+   
+  //Task 9
+//a)
+import java.util.Scanner;
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner (System.in);
+    System.out.println("Enter a number");
+    int num= sc.nextInt();
+    int count= 0;
+    int num2= num;
+    
+    while (num2!=0){
+      num2 = num2/10;
+      count+= 1;
+    }
+    System.out.println(count + "digits.");
+  }
+}
+
+
+
+
+//Task 9
+//b)
+import java.lang.Math;
+import java.util.Scanner;
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner (System.in);
+    System.out.println("Enter a number");
+    int num= sc.nextInt();
+    int count= 0;
+    int num2= num;
+    int val =0;
+   
+    while (num!=0){
+      num = num/10;
+      count+= 1;
+    }
+   
+    for (int i= count-1; i>=0; i--){
+      val = num2/(int)(Math.pow(10, i ));
+      System.out.print((val * 7)+" ");
+      num2= num2%(int)(Math.pow(10, i ));
+                     
+    }
+   
+}
+}
+
+// Task 10
+
+import java.util.Scanner;
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner (System.in);
+    System.out.println("Enter amount");
+    int num= sc.nextInt();
+    if (num>=500){
+    int five_hun= (num/500);
+     num= num%500;
+    System.out.println(five_hun + " 500's note");
+    }
+     if (num>=100){
+       int one_hun= (num/100);
+       System.out.println(one_hun + " 100's note");
+       num= num%100;
+     }
+     if (num>=10){
+       int ten= (num/10);
+       System.out.println(ten + " 10's note");
+       num= num%10;
+     }
+     if (num>=5){
+       int ten= (num/5);
+       System.out.println(ten + " 5's note");
+       num= num%5;
+     }
+     if (num>=1){
+       int ten= (num/1);
+       System.out.println(ten + " 1's note");
+       num= num%1;
+     }
+      
+  }
+}
+
+
+
+//11 (a)
+
+import java.util.Scanner;
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner (System.in);
+    System.out.println("Enter a number");
+    int num= sc.nextInt();
+    for (int i= 0; i<num; i++ ){
+      for (int j=0; j<num; j++){
+        System.out.print("*");}
+      System.out.println();
+      }
+      
+    }
+     
+  }
+
+//11 (b)
+
+import java.util.Scanner;
+public class assignment2{
+  public static void main (String [] args){
+    Scanner sc= new Scanner (System.in);
+    System.out.println("Enter a number");
+    int num= sc.nextInt();
+    for (int i= 0; i<num; i++ ){
+      for (int j=0; j<=i; j++){
+        System.out.print("*");}
+      System.out.println();
+      }
+      
+    }
+     
+  }
+
+
+
+
+
+
+
+

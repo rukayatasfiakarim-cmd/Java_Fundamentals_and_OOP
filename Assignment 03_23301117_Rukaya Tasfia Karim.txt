@@ -1,0 +1,396 @@
+//Lab3String1
+
+
+import java.util.Scanner;
+public class Lab3String1{
+  public static void main (String [] args){
+    
+    boolean a= true;
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter a string");
+    String str1 = sc.nextLine();
+    int times;
+    int chcount;
+    if (str1.length()%2==0){
+      times = str1.length()/2;
+      
+      }
+    else{
+      times = (str1.length()-1)/2;
+      
+    }
+    chcount= str1.length()-1;
+    for (int i=0; i<times; i++){
+     
+      for (int j= (str1.length()-1); j>=times; j--){
+        
+        if (j == chcount){
+          if (str1.charAt(i)!= str1.charAt(j)){
+            a=false;
+            break;
+          
+          }
+        }
+      
+      }
+    
+    chcount++;
+    }
+  
+  if (a== true){
+    System.out.println("Palindrome");
+  }
+  else{
+    System.out.println("Not a palindrome");
+  
+  }
+  
+  }
+
+
+}
+
+
+
+//Lab3String2
+
+import java.util.Scanner;
+public class Lab3String2{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter a string in small letters");
+    String str1 = sc.nextLine();
+    for (int i=0; i<str1.length(); i++){
+      if ((str1.codePointAt(i))== 122){
+        System.out.print("a");
+      }
+      else{
+        int val= str1.codePointAt(i)+1;
+        System.out.print((char) val);
+      
+      }
+    
+    }
+  }
+}
+
+//Lab3String3
+
+import java.util.Scanner;
+public class Lab3String3{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+    String word = sc.nextLine();
+    for (int i=0; i< word.length(); i++){
+      for (int j=0; j<=i; j++){
+        System.out.print(word.charAt(j));
+      }
+    System.out.println();
+    }
+    
+  }
+}
+
+
+//Lab3String4
+
+import java.util.Scanner;
+
+public class Lab3String4{
+    public static void main(String[] args) {
+        boolean rightInput = false;
+        int count=0;
+        Scanner scanner = new Scanner(System.in);
+        while (!rightInput){
+          if (count!=0){
+            System.out.print("Please enter another word: ");
+          }
+          
+            String input = scanner.next();
+            int[] charCount = new int[26];
+            for (int i = 0; i < input.length(); i++) {
+                char pos = input.charAt(i);
+                charCount[pos - 97]++;
+            }
+            rightInput = true;
+            for (int i = 0; i < 26; i++) {
+                if (charCount[i] > 1) {
+                    rightInput = false;
+                    System.out.println("\""+(char) (i + 97) + "\" has been counted " + charCount[i] + " times in the word "+ "\""+ input + "\".");
+                }
+                count+=1;
+            }
+            if (rightInput) System.out.println("You entered " + input);
+        }
+    }
+}
+
+
+//Lab3String5
+
+
+import java.util.Scanner;
+public class Lab3String5{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+    String word1= sc.nextLine();
+    String word2= sc.nextLine();
+    String con = word1 + " " + word2;
+    System.out.println(con);
+    int sum= 0;
+    for (int i= 0; i<con.length(); i++){
+      if ((con.codePointAt(i)>=65 && con.codePointAt(i)<=90) || (con.codePointAt(i)>=97 && con.codePointAt(i)<=122)){
+      sum+= con.codePointAt(i);
+    }
+   
+    
+  }
+     System.out.println(sum);
+  }
+}
+
+
+//Lab3String6
+
+import java.util.Scanner;
+public class Lab3String6{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+    String word = sc.nextLine();
+    String out = " ";
+    int j;
+    for (int i=0; i<word.length(); i++){
+      j= out.length()-1;
+      if (word.charAt(i)!=out.charAt(j)){
+        out+= word.charAt(i);
+      }
+    }
+    for (int k=1; k<out.length(); k++){
+      System.out.print(out.charAt(k));
+    }
+    
+    }
+}
+
+
+//Lab3Array1
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Lab3Array1{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+    System.out.println("N = ");
+    int size =sc.nextInt();
+    int count=0;
+    int num;
+    int n= 0;
+    int [] arr1 = new int [size];
+    int [] arr2=  new int [size];
+    for (int i=0; i<size; i++){
+       System.out.println("Enter the element");
+       int elem = sc.nextInt();
+       arr1[i]= elem;
+    }
+ 
+    
+    System.out.println("Remove Element = ");
+       int remove = sc.nextInt();
+       for (int j=0; j<arr1.length; j++){
+         if (arr1[j]==remove){
+           count+=1;}
+         else{
+         
+           arr2[n]= arr1[j]; 
+           n+=1;
+           }  
+       
+       }
+       
+       System.out.println("Input array:");
+       for (int i=0; i<arr1.length;i++){
+         System.out.print(arr1[i] + " ");
+       }
+       System.out.println();
+       
+       
+       if (count!=0){
+         System.out.println("New array:");
+         for (int i=0; i<arr2.length-1 ;i++){
+         System.out.print(arr2[i] + " ");
+      
+       }
+            System.out.println();
+       }
+       else{
+         System.out.println("Element not found");
+       }
+    
+    
+  }
+}
+
+
+//Lab3Array2
+import java.util.Scanner;
+import java.util.Arrays;
+public class Lab3Array2{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+    int [] arr1 = new int [5];
+    
+    for (int i=0; i<5; i++){
+      
+       System.out.println("Enter the element");
+       int elem = sc.nextInt();
+       arr1[i]= elem;
+    }
+    
+    int max= arr1[0];
+    int min= arr1[0];
+    int maxInd= 0;
+    int minInd= 0;
+    for (int i=1; i<5; i++){
+      if (arr1[i]>max){
+      max = arr1[i];
+      maxInd= i;
+      }
+       if (arr1[i]<min){
+      min = arr1[i];
+      minInd= i;
+       }
+    }
+      System.out.println("The largest number "+max+" was found at location "+ maxInd+".");
+      System.out.println("The smallest number "+min+" was found at location "+ minInd+".");
+  
+}
+}
+
+
+//Lab3Array3
+
+import java.util.Scanner;
+import java.util.Arrays;
+public class Lab3Array3{
+  public static void main (String [] args){
+    Scanner sc = new Scanner(System.in);
+     System.out.println("Enter the length of the array:");
+     int size =sc.nextInt();
+     int count= 0;
+     int [] arr1 = new int [size];
+     int [] arr2 = new int [size];
+     for (int i=0; i<size; i++){
+       System.out.println("Enter the element");
+       int elem = sc.nextInt();
+       arr1[i]= elem;
+    }
+    
+     for (int i= arr1.length-1; i>=0; i--){
+       arr2[count]= arr1[i];
+       count+=1;
+     }
+     for (int j= 0; j<arr2.length; j++){
+       System.out.print(arr2[j] + " ");
+     }
+  }
+}
+
+
+
+//Lab3Array4
+
+import java.util.Scanner;
+
+public class Lab3Array4{
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("N = ");
+        int size = scanner.nextInt();
+        int[] uniqueInput = new int[size];
+        int n = 0;
+        int[] count = new int[size];
+        for (int i = 0; i < size; i++) {
+            int scanned = scanner.nextInt();
+            boolean found = false;
+            for (int j = 0; j < i; j++) {
+                if (uniqueInput[j] == scanned) {
+                    count[j]++;
+                    found = true;
+                }
+            }
+            if (!found) {
+                uniqueInput[n] = scanned;
+                count[n] = 1;
+                n++;
+            }
+        }
+        for (int i = 0; i < uniqueInput.length; i++) {
+            if (count[i] != 0) System.out.println(uniqueInput[i] + " - " + count[i] + " times");
+        }
+    }
+}
+
+
+//Lab3Array5
+
+import java.util.Scanner;
+
+public class Lab3Array5{
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("N = ");
+        int size = scanner.nextInt();
+        int[] newArr = new int[size];
+        int removed = 0;
+        int n = 0;
+        System.out.println("Please enter the elements of the array:");
+        int prev = scanner.nextInt();
+        newArr[n] = prev;
+        n++;
+        for (int i = 1; i < size; i++) {
+            int scanned = scanner.nextInt();
+            if (scanned != prev) {
+                prev = scanned;
+                newArr[n] = prev;
+                n++;
+            }
+            else removed++;
+        }
+        System.out.print("New array: ");
+        for (int i = 0; i < n; i++) {
+            System.out.print(newArr[i] + " ");
+        }
+        //System.out.println("\b");
+        System.out.println();
+        System.out.println("Removed elements: " + removed);
+    }
+}
+
+
+
+//Lab3Array6
+
+public class Lab3Array6{
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+        int[] input = new int[size];
+        for (int i = 0; i < size; i++) {
+            input[i] = scanner.nextInt();
+        }
+        for (int i = 0; i < size; i++) {
+            for (int j = i; j < size; j++) {
+                if (input[j] < input[i]) {
+                    int temp = input[i];
+                    input[i] = input[j];
+                    input[j] = temp;
+                }
+            }
+        }
+        if (size % 2 == 0) {
+            int median = (input[size / 2] + input[size / 2 - 1]) / 2;
+            System.out.println("The median is " + median + ".");
+        }
+        else System.out.println("The median is " + input[size / 2]);
+    }
+}

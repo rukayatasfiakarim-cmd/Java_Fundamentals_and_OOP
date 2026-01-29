@@ -1,0 +1,426 @@
+Assignment-6
+
+
+
+//TASK 1 
+public class Assignment{
+ public int tasks=0; 
+ public String difficulty; 
+ public boolean submission= false; 
+
+public void makeOptional(){ 
+  if (submission== true){ 
+  System.out.println("Assignment will not require submission"); 
+  submission=false; 
+} 
+  else{ 
+    System.out.println("Submission is already not required");
+ } 
+} 
+ public void printDetails(){ 
+   System.out.println("Number of tasks: "+ tasks); 
+   System.out.println("Difficulty level: "+ difficulty); 
+   System.out.println("Submission required: "+ submission); 
+  } 
+}
+
+
+
+
+
+//TASK 2 
+public class Shelf{
+ int capacity;
+ int num;
+ public Shelf(){ 
+   } 
+
+public void addBooks(int add) { 
+  if (capacity == 0) { 
+    System.out.println("Zero capacity. Cannot add books."); 
+    } 
+  else if (num + add > capacity) { 
+    System.out.println("Exceeds capacity"); 
+    } 
+  else { 
+    num += add; 
+System.out.println(add + " books added to shelf"); 
+}
+}
+public void showDetails(){ 
+  System.out.println("Shelf capacity: " + capacity); 
+  System.out.println("Number of books: " + num); 
+} 
+}
+
+
+
+//TASK 3 
+public class LightController {
+ boolean LStatus = false;
+ int BLevel = 0;
+ public LightController(){
+ }
+ 
+ public LightController(boolean sts, int brt) {
+   this.LStatus = sts;
+   if (sts== true){ 
+     if (brt >= 1 && brt < 11) { 
+       this.BLevel = brt; 
+    } 
+   else{
+     this.BLevel = 1; 
+  } 
+  } 
+else { 
+  this.BLevel = 0;
+}
+}
+ 
+ public void adjustBrightness(int adjust) { 
+  if (LStatus) { 
+    int newBLevel = BLevel + adjust;
+  if (newBLevel > 10) {
+    BLevel = BLevel; 
+System.out.println("Brightness out of range. Set between 0 to 10.");
+ }
+else if (newBLevel < 0) {
+  BLevel = BLevel;
+System.out.println("Brightness out of range. Set between 0 to 10."); 
+  }
+ else { 
+   BLevel = newBLevel; 
+System.out.println("Brightness adjusted."); 
+}
+}
+else { 
+System.out.println("Please turn on the light first!"); 
+}
+ }
+public String resetSettings(){
+ LStatus = true;
+ BLevel = 1;
+ return "Light settings have been reset.";
+ }
+
+
+public void showLightStatus() {
+if (LStatus== true){ 
+  System.out.println("Light status: ON");
+ }
+else {
+  System.out.println("Light status: OFF");
+} 
+  System.out.println("Brightness Level: " + BLevel);
+}
+ public void switchLight() { 
+   if (LStatus){ 
+     LStatus = false; 
+     BLevel = 0; 
+  System.out.println("Lights are now OFF.");
+ }
+ else { 
+
+System.out.println("Lights are now ON.");
+LStatus = true; 
+BLevel = 1; 
+ } 
+} 
+
+ }
+
+
+//TASK 4 
+
+ public class ChickenBurger {
+ public String bun; 
+ public int price; 
+ public String sauceOption; 
+ public String spiceLevel; 
+ public String[] availableSpices = {"Mild", "Spicy", "Naga", "Extreme"}; 
+
+ 
+ public ChickenBurger(){ 
+  this.bun = "Sesame"; 
+  this.price = 200; 
+ this.sauceOption = "Less"; 
+ this.spiceLevel = "Not Set"; 
+ }
+
+
+
+ 
+public String serveBurger() { 
+if (this.spiceLevel== "Not Set") {
+ return "Cannot serve now. Customize Spice Level first.";
+ }
+ else {
+ return "The burger is being served:-\n" + "Bun Type: " + this.bun + "\n" + "Price: " + this.price + "\n" + "Sauce Option: " + this.sauceOption + "\n" + "Spice Level: " + this.spiceLevel; 
+ }
+ }
+
+public void customizeSpiceLevel(String level) { 
+  boolean spcAvailable = false; 
+for (String spice : availableSpices) { 
+if (spice== level) { 
+  this.spiceLevel = level; 
+  spcAvailable = true; 
+System.out.println("Spice level set to " + level + "."); 
+break; 
+}
+ }
+ if (spcAvailable== false) { 
+System.out.println("This spice level is unavailable."); 
+}
+ 
+ 
+ } 
+ }
+
+
+
+//TASK 5 
+public class MobilePhone { 
+  
+public String[] names; 
+public int[] numbers; 
+public int capacity; 
+public int count; 
+public MobilePhone() { 
+  
+}
+ public void setContactCapacity(int capacity) {
+ this.capacity = capacity; 
+ this.names = new String[capacity]; 
+ this.numbers = new int[capacity]; 
+} 
+
+ public void makeCall(int number) { 
+   boolean found = false;
+   for (int i = 0; i < count; i++) {
+     if (numbers[i] == number) {
+ System.out.println("Calling " + names[i] + " . . ."); 
+found = true; 
+ break;
+ }
+ }
+ if (found== false) { 
+System.out.println("Calling " + number + " . . ."); 
+}
+ }
+ 
+ public void addContact(String name, int number) { 
+if (count < capacity) { 
+this.names[count] = name;
+this.numbers[count] = number; 
+count+=1 ; 
+System.out.println("The contact of " + name + " is added."); 
+} 
+else { System.out.println("Storage Full!!");
+ }
+ } 
+ 
+ public void details() {
+ System.out.println("Total Contacts: " + count);
+ System.out.println("Contact List:"); 
+for (int i = 0; i < count; i++) {
+ System.out.println(names[i] + ":" + numbers[i]);
+ }
+ }
+ } 
+
+
+//TASK 6 
+
+  public class Course { 
+  public String name; 
+  public String code; 
+  public String[] syllabus = new String[4]; 
+  public int count = 0; 
+
+
+  public void createCourse(String name, String code) { 
+  this.name = name;
+  this.code = code; 
+} 
+
+
+ public void addOneContent(String content) { 
+if (count <= 3) { 
+  syllabus[count] = content;
+  count+=1; 
+System.out.println(content + " was added."); 
+} 
+else { 
+  System.out.println("Cannot add more content");
+ }
+ }
+
+ 
+ public void addTwoContent(String con1, String con2) { 
+
+if (count <= 3) { 
+addOneContent(con1); 
+} 
+
+if (count <= 3) { 
+addOneContent(con2);
+ } 
+
+else{ 
+ System.out.println("Cannot add more content"); 
+}
+}
+ 
+  public void printDetails() { 
+    System.out.println("Course details:"); 
+    System.out.println("Course Name: " + name); 
+    System.out.println("Course Code: " + code); 
+    System.out.print("Course Syllabus: "); 
+  if (count == 0) { 
+    System.out.println("No content yet."); 
+  } 
+else{ 
+  for (int i = 0; i < count; i++) {
+   System.out.print(syllabus[i]);
+   if (i < (count - 1)) { 
+     System.out.print(", "); 
+     }
+     }
+  System.out.println(); 
+}
+ }
+ 
+ 
+ } 
+
+
+//TASK 7 
+
+public class Course2 { 
+  public String name;
+  public String code; 
+  public String[] syllabus = new String[4];
+  public int count; 
+
+public void createCourse(String name, String code) {
+ name = name; 
+ code = code;
+}
+
+
+public void addContent(String content) {
+if (count < 4) { 
+  syllabus[count] = content; 
+  count+=1; 
+  System.out.println(content + " was added."); 
+} 
+else { 
+System.out.println("Cannot add more content"); 
+}
+ }
+
+ public void addContent(String con1, String con2) { 
+if (count <= 3) { 
+addContent(con1);
+ } 
+if (count <=3 ) { 
+addContent(con2); 
+}
+ else{ 
+System.out.println("Cannot add more content"); 
+}
+ }
+ 
+ public void printDetails() { 
+  System.out.println("Course details:");
+  System.out.println("Course Name: " + name);
+  System.out.println("Course Code: " + code);
+  System.out.print("Course Syllabus: ");
+  if (count == 0) { 
+    System.out.println("No content yet."); 
+   } 
+else { 
+for (int i = 0; i < count; i++) { 
+  System.out.print(syllabus[i]);
+  if (i < (count - 1)) {
+    System.out.print(", ");
+  }
+}          
+System.out.println();
+ }
+ }
+
+ } 
+
+
+
+
+
+
+
+
+
+
+
+
+‘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//TASK 8 
+
+public class Shape { 
+public String shape;
+public double d1; 
+public double d2; 
+public double d3; 
+
+
+public void setParameters(String name, double d1) { 
+this.shape = name; 
+this.d1 = d1; 
+} 
+public void setParameters(String name, double d1, double d2) { 
+this.shape = name; 
+this.d1 = d1; 
+this.d2 = d2; 
+
+} 
+public void setParameters(String name, double d1, double d2, double d3) {
+ this.shape = name; 
+this.d1 = d1;
+ this.d2 = d2; 
+this.d3 = d3; 
+} 
+
+public String details() { 
+return "Shape Name: " + shape + "\nArea: " + String.format("%.2f", calculateArea()); 
+}
+
+public double calculateArea() { 
+if (shape== "Circle") {
+ return Math.PI * d1 * d1; 
+} 
+else if (shape== "Triangle") { 
+return 0.5 * d1 * d2; 
+} 
+else if (shape== "Trapezium") {
+ return 0.5 * (d1 + d2) * d3;
+} 
+return 0; 
+} 
+}
+
